@@ -1,1 +1,4 @@
 *.dmg
+
+*.app/
+SHA256SUMS
