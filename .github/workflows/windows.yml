@@ -1,0 +1,27 @@
+name: Windows portable
+on:
+  push:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: andrewkirillov/AForge.NET
+          ref: da91a56e2689d867849a3ba678f95a0701ed18ba
+          path: afsrc
+          persist-credentials: false
+      - shell: pwsh
+        run: ./windows/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Microscope-Windows
+          path: Microscope-1.0.0-windows-x64.zip
