@@ -13,7 +13,7 @@ Copy-Item windows/README.txt package
 Compile-Source /target:library /out:package/AForge.dll @((Get-ChildItem afsrc/Sources/Core -Filter *.cs -Recurse).FullName)
 Compile-Source /target:library /out:package/AForge.Video.dll /r:package/AForge.dll @((Get-ChildItem afsrc/Sources/Video -Filter *.cs -Recurse).FullName)
 Compile-Source /target:library /out:package/AForge.Video.DirectShow.dll /r:package/AForge.dll /r:package/AForge.Video.dll @((Get-ChildItem afsrc/Sources/Video.DirectShow -Filter *.cs -Recurse).FullName)
-Compile-Source /codepage:65001 /target:winexe /platform:x64 /win32icon:windows/Scope.ico /out:package/Microscope.exe /r:package/AForge.dll /r:package/AForge.Video.dll /r:package/AForge.Video.DirectShow.dll windows/Scope.cs
+Compile-Source /codepage:65001 /target:winexe /platform:x64 /win32icon:windows/Scope.ico /out:package/Microscope.exe /r:package/AForge.dll /r:package/AForge.Video.dll /r:package/AForge.Video.DirectShow.dll "$PSScriptRoot\Scope.cs"
 Compress-Archive -Path package/* -DestinationPath Microscope-1.0.0-windows-x64.zip
 Expand-Archive Microscope-1.0.0-windows-x64.zip -DestinationPath check
 $p=Start-Process ./check/Microscope.exe -ArgumentList '--test' -PassThru
